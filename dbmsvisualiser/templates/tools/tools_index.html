@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}DBMS Analysis Tools | DBMS Visualiser{% endblock %}
+{% block meta_description %}Explore attribute closure, candidate keys, normal forms, and dependency analysis tools connected to the Normalization Visualiser.{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/normalization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tools.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="tool-index-intro">
+    <p class="eyebrow">ONE WORKFLOW, SHARED ENGINES</p>
+    <h1>Understand a relation, one step at a time.</h1>
+    <p class="intro-copy">
+      Start with a focused analysis, then bring the same attributes and
+      dependencies into the Normalization Visualiser.
+    </p>
+    <a class="button button-primary" href="/normalization">Open the main visualiser</a>
+    <a class="guide-inline-link" href="/guides">Read the DBMS learning guides <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section class="main-feature-card">
+    <div>
+      <span class="feature-label">THE CORE FEATURE</span>
+      <h2>Normalization Visualiser</h2>
+      <p>Check normal forms, see the dependency behind a violation, and follow a lossless BCNF split.</p>
+    </div>
+    <a class="button button-primary" href="/normalization">Normalize a relation</a>
+  </section>
+
+  <section class="tool-catalog" aria-labelledby="tools-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">SUPPORTING ANALYSIS</p>
+        <h2 id="tools-heading">Choose the question you need to answer</h2>
+      </div>
+    </div>
+
+    <div class="tool-card-grid">
+      <a class="tool-card" href="/tools/closure">
+        <span class="tool-card-number">01</span>
+        <h3>Attribute closure</h3>
+        <p>Expand X+ using each applicable dependency and see the attributes added at every step.</p>
+        <span class="tool-card-link">Calculate a closure <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="tool-card" href="/tools/candidate-keys">
+        <span class="tool-card-number">02</span>
+        <h3>Candidate keys</h3>
+        <p>Find all minimal keys and distinguish prime from non-prime attributes.</p>
+        <span class="tool-card-link">Find the keys <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="tool-card" href="/tools/normal-forms">
+        <span class="tool-card-number">03</span>
+        <h3>Normal form checker</h3>
+        <p>Quickly check 2NF, 3NF, and BCNF and see a dependency that violates each rule.</p>
+        <span class="tool-card-link">Check a relation <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="tool-card" href="/tools/dependency-analysis">
+        <span class="tool-card-number">04</span>
+        <h3>Dependency analysis</h3>
+        <p>Classify a dependency as full, partial, transitive, or a BCNF violation.</p>
+        <span class="tool-card-link">Inspect a dependency <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </section>
+{% endblock %}

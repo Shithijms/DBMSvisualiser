@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About | DBMS Visualiser{% endblock %}
+{% block meta_description %}Learn how DBMS Visualiser uses shared relational analysis engines to make normalization reasoning visible.{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/normalization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tools.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="tool-index-intro">
+    <p class="eyebrow">ABOUT THIS PROJECT</p>
+    <h1>Make database theory easier to follow.</h1>
+    <p class="intro-copy">
+      DBMS Visualiser is a guided learning system for relational normalization.
+      It connects small analysis steps to one central workflow instead of
+      presenting disconnected utilities.
+    </p>
+    <a class="button button-primary" href="/normalization">Go to Normalization Visualiser</a>
+    <a class="guide-inline-link" href="/guides">Browse the learning guides <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section class="about-grid">
+    <article class="about-card">
+      <span class="tool-card-number">01</span>
+      <h2>Shared analysis</h2>
+      <p>Closure, candidate keys, dependency classification, normal-form checks, and decomposition use the same functional-dependency model.</p>
+    </article>
+    <article class="about-card">
+      <span class="tool-card-number">02</span>
+      <h2>Visible reasoning</h2>
+      <p>Results show which dependency causes a violation and how the relation is split, so learners can inspect the reasoning rather than just a final answer.</p>
+    </article>
+    <article class="about-card">
+      <span class="tool-card-number">03</span>
+      <h2>Clear boundaries</h2>
+      <p>1NF is marked as an assumption because schema and dependency input alone cannot verify whether stored values are atomic.</p>
+    </article>
+  </section>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "guides/guide_base.html" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Functional Dependencies, Closures, and Candidate Keys",
+      "description": "Understand functional dependencies, attribute closure, and candidate keys with a worked example."
+    }
+  </script>
+{% endblock %}
+
+{% block guide_deck %}
+  Functional dependencies are the evidence behind candidate keys and normal
+  form checks. Attribute closure turns those dependencies into a practical
+  method for answering key and superkey questions.
+{% endblock %}
+
+{% block guide_content %}
+  <nav class="guide-toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <a href="#meaning">What a dependency means</a>
+    <a href="#closure">Calculate an attribute closure</a>
+    <a href="#keys">Find candidate keys</a>
+    <a href="#example">Worked example</a>
+  </nav>
+
+  <section class="guide-section" id="meaning">
+    <h2>What is a functional dependency?</h2>
+    <p>
+      A functional dependency <code>X → Y</code> on a relation means that
+      whenever two rows agree on every attribute in <code>X</code>, they must
+      also agree on every attribute in <code>Y</code>. In this notation,
+      <code>X</code> is the determinant and <code>Y</code> is determined by it.
+    </p>
+    <p>
+      For example, if each instructor has one office, then
+      <code>Instructor → InstructorOffice</code>. This statement is a rule
+      about valid data, not a claim that two values happen to match in the
+      current sample.
+    </p>
+    <p>
+      Dependencies are useful only when they reflect the meaning and
+      constraints of the data. A normalization result can be mathematically
+      consistent with the entered dependencies and still be misleading if
+      those dependencies are incomplete or incorrect.
+    </p>
+  </section>
+
+  <section class="guide-section" id="closure">
+    <h2>Calculate an attribute closure</h2>
+    <p>
+      The closure <code>X+</code> is the set of attributes that can be derived
+      from <code>X</code> by repeatedly applying the relation's functional
+      dependencies. Start with <code>X</code>; whenever a dependency's entire
+      left side is already in the set, add its right side. Stop when a pass
+      adds nothing new.
+    </p>
+    <p>
+      If <code>X+</code> contains every attribute in the relation, then
+      <code>X</code> is a superkey. If no proper subset of <code>X</code> is
+      also a superkey, then <code>X</code> is a candidate key.
+    </p>
+    <a class="guide-text-link" href="/tools/closure">Expand a closure step by step &rarr;</a>
+  </section>
+
+  <section class="guide-section" id="keys">
+    <h2>How candidate keys are found</h2>
+    <p>
+      A candidate key is a minimal set of attributes whose closure contains
+      the entire relation. A relation can have more than one candidate key.
+      Attributes appearing in any candidate key are called prime; all other
+      attributes are non-prime.
+    </p>
+    <p>
+      This distinction matters in 2NF and 3NF checks. In particular, 3NF
+      allows a non-superkey determinant for a dependency when its
+      right-side attribute is prime, while BCNF requires every nontrivial
+      dependency's determinant to be a superkey.
+    </p>
+    <a class="guide-text-link" href="/tools/candidate-keys">Analyze candidate and prime attributes &rarr;</a>
+  </section>
+
+  <section class="guide-section" id="example">
+    <h2>Worked example</h2>
+    <p>Let the relation have attributes <code>StudentID</code>, <code>CourseID</code>, <code>Instructor</code>, and <code>InstructorOffice</code>, with:</p>
+    <ul class="guide-code-list">
+      <li><code>StudentID, CourseID → Instructor</code></li>
+      <li><code>Instructor → InstructorOffice</code></li>
+    </ul>
+    <p>
+      Starting with <code>{StudentID, CourseID}</code>, the first dependency
+      adds <code>Instructor</code>. The second then adds
+      <code>InstructorOffice</code>. The closure contains every relation
+      attribute, so the pair is a superkey. Neither attribute alone can
+      determine the pair from these dependencies, making it a candidate key.
+    </p>
+    <p>
+      By contrast, <code>Instructor+</code> contains only
+      <code>Instructor</code> and <code>InstructorOffice</code>. The instructor
+      dependency therefore has a non-superkey determinant in the full
+      relation.
+    </p>
+    <div class="guide-related-links">
+      <a href="/tools/dependency-analysis">Classify a functional dependency</a>
+      <a href="/guides/database-normalization">Read the normalization guide</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}DBMS Learning Guides | DBMS Visualiser{% endblock %}
+{% block meta_description %}Clear, practical guides to database normalization, functional dependencies, attribute closure, candidate keys, and normal forms.{% endblock %}
+{% block og_title %}DBMS Learning Guides{% endblock %}
+{% block og_description %}Learn relational database normalization with practical examples and interactive analysis tools.{% endblock %}
+{% block structured_data %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "DBMS Learning Guides",
+      "description": "Practical guides to relational database normalization and functional dependencies."
+    }
+  </script>
+{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/normalization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tools.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guides.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="guide-intro">
+    <p class="eyebrow">LEARN RELATIONAL DATABASE DESIGN</p>
+    <h1>DBMS normalization guides</h1>
+    <p class="guide-deck">
+      Build understanding from functional dependencies and keys to 1NF, 2NF,
+      3NF, and BCNF. Each guide connects its concepts to a visual analysis tool.
+    </p>
+    <a class="button button-primary" href="/normalization">Open the DBMS normalization calculator</a>
+  </section>
+
+  <section class="guide-card-grid" aria-label="Normalization learning guides">
+    <a class="guide-card" href="/guides/database-normalization">
+      <span class="guide-card-label">START HERE</span>
+      <h2>Database normalization: a practical guide</h2>
+      <p>Learn why relations are normalized, compare the normal forms, and follow a worked decomposition.</p>
+      <span class="guide-card-link">Read the guide <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="guide-card" href="/guides/functional-dependencies">
+      <span class="guide-card-label">CORE CONCEPTS</span>
+      <h2>Functional dependencies and candidate keys</h2>
+      <p>Understand X → Y, calculate an attribute closure, and use it to identify candidate keys.</p>
+      <span class="guide-card-link">Learn about dependencies <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="guide-card" href="/guides/normal-forms">
+      <span class="guide-card-label">REFERENCE</span>
+      <h2>1NF, 2NF, 3NF, and BCNF explained</h2>
+      <p>Compare the rules and see how a single dependency can violate 3NF and BCNF.</p>
+      <span class="guide-card-link">Compare normal forms <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </section>
+
+  <aside class="guide-action">
+    <div>
+      <h2>Ready to analyze a relation?</h2>
+      <p>Enter attributes and functional dependencies to see keys, normal forms, and a visual BCNF decomposition.</p>
+    </div>
+    <a class="button button-primary" href="/normalization">Try the interactive calculator</a>
+  </aside>
+{% endblock %}

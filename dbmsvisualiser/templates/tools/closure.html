@@ -1,0 +1,24 @@
+{% extends "tools/tool_base.html" %}
+{% load static %}
+
+{% block action_label %}Expand closure{% endblock %}
+{% block tool_fields %}
+  <div class="tool-input-grid">
+    <div class="field">
+      <label for="attributes">Relation attributes</label>
+      <input id="attributes" type="text" placeholder="A, B, C, D">
+    </div>
+    <div class="field">
+      <label for="closure-target">Start with</label>
+      <input id="closure-target" type="text" placeholder="A or A, B">
+      <p class="field-help">The attribute set whose closure you want to calculate.</p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="fds">Functional dependencies</label>
+    <textarea id="fds" rows="4" placeholder="A -> B&#10;B -> C"></textarea>
+  </div>
+{% endblock %}
+{% block tool_script %}
+  <script type="module" src="{% static 'js/pages/closurePage.js' %}"></script>
+{% endblock %}

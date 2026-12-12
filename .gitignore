@@ -1,0 +1,19 @@
+# Virtual environment (visible in your root)
+.venv/
+
+# Python bytecode & cache (visible in core/ and dbmsvisualiser/)
+__pycache__/
+*.py[cod]
+
+# IDE settings (visible in your root)
+.idea/
+
+# Local database (ignore if you don't want to track local data)
+db.sqlite3
+
+# Personal notes & environment secrets
+howtorun.txt
+.env
+
+# Django collected static files (will be generated later during deployment)
+staticfiles/

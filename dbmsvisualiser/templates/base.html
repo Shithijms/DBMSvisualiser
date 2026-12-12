@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="{% block meta_description %}Learn relational database normalization with shared DBMS analysis tools.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}DBMS Visualiser{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Learn relational database normalization with shared DBMS analysis tools.{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <title>{% block title %}Normal Form Studio{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block styles %}{% endblock %}
+  {% block structured_data %}{% endblock %}
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="DBMS Visualiser home">
+        <span class="brand-mark" aria-hidden="true">DB</span>
+        <span>DBMS Visualiser</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/normalization">Normalization</a>
+        <a href="/tools">Analysis tools</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

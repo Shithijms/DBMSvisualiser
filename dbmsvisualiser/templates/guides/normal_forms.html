@@ -1,0 +1,114 @@
+{% extends "guides/guide_base.html" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "1NF, 2NF, 3NF, and BCNF Explained",
+      "description": "Compare the rules for first, second, and third normal form and BCNF, with a practical example."
+    }
+  </script>
+{% endblock %}
+
+{% block guide_deck %}
+  Each normal form addresses a different kind of dependency. This comparison
+  explains the rules, how they build on each other, and what a schema-only
+  calculator can and cannot verify.
+{% endblock %}
+
+{% block guide_content %}
+  <nav class="guide-toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <a href="#comparison">Compare the rules</a>
+    <a href="#example">Apply the rules to an example</a>
+    <a href="#limits">What the checker can verify</a>
+  </nav>
+
+  <section class="guide-section" id="comparison">
+    <h2>Compare 1NF, 2NF, 3NF, and BCNF</h2>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr><th>Normal form</th><th>Rule</th><th>Question to ask</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1NF</th>
+            <td>Each attribute value is atomic according to its domain.</td>
+            <td>Does any cell contain a repeating group or multiple values?</td>
+          </tr>
+          <tr>
+            <th scope="row">2NF</th>
+            <td>Every non-prime attribute is fully dependent on each candidate key.</td>
+            <td>Does a non-prime attribute depend on a proper subset of a candidate key?</td>
+          </tr>
+          <tr>
+            <th scope="row">3NF</th>
+            <td>For each nontrivial dependency X → A, X is a superkey or A is prime.</td>
+            <td>Is a non-prime attribute determined by a non-superkey?</td>
+          </tr>
+          <tr>
+            <th scope="row">BCNF</th>
+            <td>For each nontrivial dependency X → Y, X is a superkey.</td>
+            <td>Does any non-superkey determine another attribute?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      “Prime” means an attribute belongs to at least one candidate key.
+      “Nontrivial” means the dependency's right side is not already contained
+      in its left side. BCNF is stricter than 3NF because it does not include
+      3NF's prime-attribute exception.
+    </p>
+  </section>
+
+  <section class="guide-section" id="example">
+    <h2>Example: 2NF but not 3NF</h2>
+    <p>
+      Consider <code>Enrollment(StudentID, CourseID, Instructor, InstructorOffice)</code>
+      with candidate key <code>(StudentID, CourseID)</code> and dependencies:
+    </p>
+    <ul class="guide-code-list">
+      <li><code>StudentID, CourseID → Instructor</code></li>
+      <li><code>Instructor → InstructorOffice</code></li>
+    </ul>
+    <p>
+      Neither non-prime attribute depends on only <code>StudentID</code> or
+      only <code>CourseID</code>, so this example satisfies 2NF under the
+      stated dependencies. But <code>Instructor</code> is not a superkey and
+      <code>InstructorOffice</code> is non-prime. The second dependency
+      violates 3NF and BCNF.
+    </p>
+    <p>
+      Splitting into
+      <code>Instructor(Instructor, InstructorOffice)</code> and
+      <code>Enrollment(StudentID, CourseID, Instructor)</code> is lossless
+      for this dependency. In general, BCNF decomposition is lossless, but it
+      may not preserve every original dependency without joining the
+      decomposed relations.
+    </p>
+  </section>
+
+  <section class="guide-section" id="limits">
+    <h2>What a normal-form checker can verify</h2>
+    <p>
+      A checker can derive closures and candidate keys from the attributes and
+      functional dependencies you provide, then apply the 2NF, 3NF, and BCNF
+      rules. It cannot infer business rules that were not entered or inspect
+      actual table values.
+    </p>
+    <p>
+      For that reason, DBMS Visualiser marks 1NF as assumed: atomicity depends
+      on the values and domains, not only on a list of attributes and
+      dependencies. Review the assumptions and dependencies before relying on
+      any normalization result.
+    </p>
+    <div class="guide-related-links">
+      <a href="/tools/normal-forms">Run the normal form checker</a>
+      <a href="/guides/functional-dependencies">Review closures and candidate keys</a>
+      <a href="/normalization">Open the visual normalization calculator</a>
+    </div>
+  </section>
+{% endblock %}

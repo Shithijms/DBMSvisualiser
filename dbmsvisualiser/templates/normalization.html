@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}DBMS Normalization Calculator & Visualizer | DBMS Visualiser{% endblock %}
+{% block meta_description %}Use this interactive DBMS normalization calculator to find candidate keys, check normal forms, and follow a visual lossless BCNF decomposition.{% endblock %}
+{% block og_title %}DBMS Normalization Calculator & Visualizer{% endblock %}
+{% block og_description %}Analyze functional dependencies, find candidate keys, check normal forms, and follow a visual BCNF decomposition.{% endblock %}
+{% block structured_data %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DBMS Visualiser Normalization Calculator",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "description": "Analyze functional dependencies, candidate keys, normal forms, and lossless BCNF decomposition."
+    }
+  </script>
+{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/normalization.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="intro">
+    <p class="eyebrow">DATABASE NORMALIZATION</p>
+    <h1>Interactive DBMS normalization calculator</h1>
+    <p class="intro-copy">
+      Describe a relation and its functional dependencies. Explore its normal
+      form, candidate keys, and a step-by-step lossless decomposition to BCNF.
+    </p>
+    <a class="guide-inline-link" href="/guides/database-normalization">
+      Read the database normalization guide <span aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
+
+  <section class="workspace" aria-labelledby="input-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR RELATION</p>
+        <h2 id="input-title">Enter attributes and dependencies</h2>
+      </div>
+      <button class="button button-quiet" id="load-example" type="button">Load example</button>
+    </div>
+
+    <div class="input-grid">
+      <div class="field">
+        <label for="attributes">Attributes</label>
+        <input
+          id="attributes"
+          type="text"
+          autocomplete="off"
+          placeholder="StudentID, CourseID, Instructor"
+          aria-describedby="attributes-help"
+        >
+        <p class="field-help" id="attributes-help">
+          Use commas between attribute names. Up to 16 attributes are supported.
+        </p>
+      </div>
+      <div class="field">
+        <label for="fds">Functional dependencies</label>
+        <textarea
+          id="fds"
+          rows="5"
+          spellcheck="false"
+          placeholder="StudentID, CourseID -> Instructor&#10;Instructor -> InstructorOffice"
+          aria-describedby="fds-help"
+        ></textarea>
+        <p class="field-help" id="fds-help">
+          One dependency per line. Separate multi-character names with commas;
+          compact forms such as AB -&gt; C also work for single-letter attributes.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="button button-primary" id="run" type="button">Analyze and normalize</button>
+      <button class="button button-quiet" id="clear" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-title" aria-live="polite">
+    <div class="results-heading">
+      <p class="eyebrow">ANALYSIS</p>
+      <h2 id="results-title">Your results will appear here</h2>
+      <p>Enter a relation above, or load the example to see the visual walkthrough.</p>
+    </div>
+    <div id="output"></div>
+    <p class="atomicity-note">
+      1NF assumes each stored value is atomic. This tool analyzes schemas and
+      dependencies; it cannot inspect row data or verify atomicity.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <span>Built for learning relational database design</span>
+    <span>Functional dependency analysis &middot; BCNF decomposition</span>
+  </footer>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{% static 'js/pages/normalizationPage.js' %}"></script>
+{% endblock %}

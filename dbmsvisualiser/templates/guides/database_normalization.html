@@ -1,0 +1,146 @@
+{% extends "guides/guide_base.html" %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Database Normalization: A Practical Guide",
+      "description": "Learn why relational databases are normalized, how normal forms differ, and how to analyze a schema."
+    }
+  </script>
+{% endblock %}
+
+{% block guide_deck %}
+  Database normalization organizes relational data to reduce duplication and
+  avoid update anomalies. This guide explains the rules and shows how to
+  investigate a schema using functional dependencies.
+{% endblock %}
+
+{% block guide_content %}
+  <nav class="guide-toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <a href="#definition">What normalization means</a>
+    <a href="#anomalies">Why normalize a database?</a>
+    <a href="#forms">The normal forms</a>
+    <a href="#example">A worked example</a>
+    <a href="#calculator">Use the calculator</a>
+  </nav>
+
+  <section class="guide-section" id="definition">
+    <h2>What is database normalization?</h2>
+    <p>
+      Normalization is the process of structuring relational tables according
+      to the dependencies between their attributes. Instead of storing the
+      same fact in many rows, a design places each fact where it belongs and
+      connects related tables through keys.
+    </p>
+    <p>
+      The rules are cumulative: a relation must satisfy the earlier normal
+      forms before it can satisfy a later one. Functional dependencies describe
+      which attributes determine others, while candidate keys identify
+      attribute sets that determine every attribute in a relation.
+    </p>
+  </section>
+
+  <section class="guide-section" id="anomalies">
+    <h2>Why normalize a database?</h2>
+    <p>
+      Repeating facts across rows can make ordinary changes unsafe. If an
+      instructor's office is copied into every enrollment row, changing the
+      office requires updating all of them. Missing one creates conflicting
+      facts.
+    </p>
+    <ul class="guide-list">
+      <li><strong>Update anomaly:</strong> the same fact must be changed in multiple rows.</li>
+      <li><strong>Insertion anomaly:</strong> a fact cannot be recorded until an unrelated fact exists.</li>
+      <li><strong>Deletion anomaly:</strong> removing one fact accidentally removes another fact that should remain.</li>
+    </ul>
+    <p>
+      Normalization helps reveal these dependencies and suggests a more
+      reliable schema. It does not replace judgment about application needs,
+      performance, or constraints outside the functional dependencies.
+    </p>
+  </section>
+
+  <section class="guide-section" id="forms">
+    <h2>How the normal forms differ</h2>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr><th>Form</th><th>Core rule</th><th>What to inspect</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1NF</th>
+            <td>Each attribute value is atomic for the chosen domain.</td>
+            <td>Inspect actual stored values; schema and dependencies alone cannot prove this.</td>
+          </tr>
+          <tr>
+            <th scope="row">2NF</th>
+            <td>Every non-prime attribute depends on the whole of every candidate key.</td>
+            <td>Look for a dependency on a proper subset of a composite candidate key.</td>
+          </tr>
+          <tr>
+            <th scope="row">3NF</th>
+            <td>For each nontrivial X → A, X is a superkey or A is prime.</td>
+            <td>Check whether a non-prime attribute depends on a non-superkey determinant.</td>
+          </tr>
+          <tr>
+            <th scope="row">BCNF</th>
+            <td>For every nontrivial X → Y, X is a superkey.</td>
+            <td>Check every determinant, including dependencies whose right side is prime.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      BCNF is stricter than 3NF. A relation can satisfy 3NF because a
+      dependency's right-side attribute is prime, yet still violate BCNF if
+      its determinant is not a superkey.
+    </p>
+    <a class="guide-text-link" href="/guides/normal-forms">Read the detailed normal-form comparison &rarr;</a>
+  </section>
+
+  <section class="guide-section" id="example">
+    <h2>Worked example: enrollments and instructor offices</h2>
+    <p>Consider the relation <code>Enrollment(StudentID, CourseID, Instructor, InstructorOffice)</code> with these dependencies:</p>
+    <ul class="guide-code-list">
+      <li><code>StudentID, CourseID → Instructor</code></li>
+      <li><code>Instructor → InstructorOffice</code></li>
+    </ul>
+    <p>
+      The pair <code>(StudentID, CourseID)</code> determines all four
+      attributes, so it is a candidate key. The second dependency has a
+      determinant that is not a superkey, and <code>InstructorOffice</code>
+      is non-prime. It therefore violates 3NF and BCNF.
+    </p>
+    <p>
+      A BCNF decomposition separates
+      <code>Instructor(Instructor, InstructorOffice)</code> from
+      <code>Enrollment(StudentID, CourseID, Instructor)</code>. The shared
+      <code>Instructor</code> attribute joins the relations, and the split is
+      lossless for this dependency.
+    </p>
+  </section>
+
+  <section class="guide-section" id="calculator">
+    <h2>How to use the DBMS normalization calculator</h2>
+    <ol class="guide-list">
+      <li>Enter the relation's attributes, separated by commas.</li>
+      <li>Enter one functional dependency per line, using <code>-&gt;</code>.</li>
+      <li>Analyze the relation to see candidate keys, prime attributes, and normal-form checks.</li>
+      <li>Follow each visual decomposition step to see the violating dependency and resulting relations.</li>
+    </ol>
+    <p>
+      The visualizer analyzes schema and functional-dependency input. It cannot
+      inspect table rows, so it marks 1NF as assumed rather than claiming to
+      verify atomic values.
+    </p>
+    <div class="guide-related-links">
+      <a href="/tools/normal-forms">Check a relation's normal forms</a>
+      <a href="/tools/candidate-keys">Find candidate keys</a>
+      <a href="/guides/functional-dependencies">Learn about functional dependencies</a>
+    </div>
+  </section>
+{% endblock %}

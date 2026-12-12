@@ -1,0 +1,17 @@
+{% extends "tools/tool_base.html" %}
+{% load static %}
+
+{% block action_label %}Find candidate keys{% endblock %}
+{% block tool_fields %}
+  <div class="field">
+    <label for="attributes">Relation attributes</label>
+    <input id="attributes" type="text" placeholder="A, B, C, D">
+  </div>
+  <div class="field">
+    <label for="fds">Functional dependencies</label>
+    <textarea id="fds" rows="5" placeholder="A -> B&#10;B -> C"></textarea>
+  </div>
+{% endblock %}
+{% block tool_script %}
+  <script type="module" src="{% static 'js/pages/candidateKeysPage.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ tool_title }} | DBMS Visualiser{% endblock %}
+{% block meta_description %}{{ tool_description }}{% endblock %}
+{% block og_title %}{{ tool_title }} | DBMS Visualiser{% endblock %}
+{% block og_description %}{{ tool_description }}{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/normalization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tools.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="tool-intro">
+    <a class="back-link" href="/tools">&larr; All analysis tools</a>
+    <p class="eyebrow">SUPPORTING ANALYSIS</p>
+    <h1>{{ tool_title }}</h1>
+    <p class="intro-copy">{{ tool_description }}</p>
+  </section>
+
+  <section class="tool-workspace">
+    <form id="tool-form">
+      {% block tool_fields %}{% endblock %}
+      <div class="form-actions">
+        <button class="button button-primary" id="analyze-tool" type="button">
+          {% block action_label %}Analyze{% endblock %}
+        </button>
+      </div>
+    </form>
+
+    <section class="tool-results" id="tool-output" aria-live="polite">
+      <div class="tool-empty-state">
+        <span class="empty-state-mark" aria-hidden="true">→</span>
+        <p>Enter your relation to see the analysis.</p>
+      </div>
+    </section>
+  </section>
+
+  <aside class="tool-next-step">
+    <span class="eyebrow">THE MAIN WORKFLOW</span>
+    <p>Use this result as a step toward understanding and fixing the whole relation.</p>
+    <a class="button button-primary" href="/normalization">Open Normalization Visualiser</a>
+  </aside>
+{% endblock %}
+
+{% block scripts %}
+  {% block tool_script %}{% endblock %}
+{% endblock %}
